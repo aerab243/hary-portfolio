@@ -139,8 +139,8 @@ export default function Hero() {
         </div>
 
         <p className={styles.subtitle} style={{ animationDelay: '600ms' }}>
-          Je transforme des communautés en ambassadeurs<br />
-          et crée des visuels qui arrêtent le scroll.
+          Je transforme des données en informations exploitables<br />
+          et crée du contenu qui engage.
         </p>
 
         <div className={styles.actions} style={{ animationDelay: '800ms' }}>

@@ -1,34 +1,34 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChartLineUp, Users, Trophy, Calendar } from '@phosphor-icons/react';
+import { ChatCircle, Article, Clock, CheckCircle } from '@phosphor-icons/react';
 import styles from './stats.module.css';
 
 const stats = [
   {
-    icon: ChartLineUp,
-    value: 95,
-    suffix: '%',
-    label: 'Taux d\'engagement moyen',
+    icon: ChatCircle,
+    value: 500,
+    suffix: '+',
+    label: 'Conversations gérées',
     color: 'primary',
   },
   {
-    icon: Users,
-    value: 50,
-    suffix: 'K+',
-    label: 'Communautés gérées',
+    icon: Article,
+    value: 500,
+    suffix: '+',
+    label: 'Articles collectés',
     color: 'secondary',
   },
   {
-    icon: Trophy,
-    value: 3,
-    suffix: '',
-    label: 'Campagnes primées',
+    icon: Clock,
+    value: 98,
+    suffix: '%',
+    label: 'Taux de satisfaction',
     color: 'accent',
   },
   {
-    icon: Calendar,
-    value: 5,
+    icon: CheckCircle,
+    value: 2,
     suffix: ' ans',
     label: 'D\'expérience',
     color: 'primary',
@@ -37,19 +37,19 @@ const stats = [
 
 const testimonials = [
   {
-    quote: 'Hary a complètement transformé notre présence sur Instagram. Notre engagement a doublé en 3 mois.',
-    author: 'Marie Dubois',
-    role: 'CEO, BioVesa',
+    quote: 'Hary a su gérer les échanges avec nos clients de manière professionnelle et efficace. Un travail remarquable.',
+    author: 'Responsable',
+    role: 'Groupe-externalisation',
   },
   {
-    quote: 'Un designer incroyablement talentueux qui comprend vraiment les besoins des réseaux sociaux.',
-    author: 'Thomas Martin',
-    role: 'Marketing Director, Urban Fit',
+    quote: 'Une analyse rigoureuse et une organisation impeccable des données. Je recommande vivement.',
+    author: 'Manager',
+    role: 'DCDM Maurice',
   },
   {
-    quote: 'La campagne "Lumière" a dépassé toutes nos attentes. Un vrai partenaire stratégique.',
-    author: 'Sophie Bernard',
-    role: 'Fondatrice, La Fabrique de Lumière',
+    quote: 'Réactivité et qualité au rendez-vous. Un plaisir de collaborer avec Hary.',
+    author: 'Client',
+    role: 'Toamasina',
   },
 ];
 

@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { Heart, Lightbulb, Users, Sparkle } from '@phosphor-icons/react';
+import { Heart, Lightbulb, Users, Sparkle, Globe, BookOpen } from '@phosphor-icons/react';
+import { PERSONAL_INFO } from '@/lib/constants';
 import styles from './about.module.css';
 
 const values = [
@@ -12,13 +13,13 @@ const values = [
   },
   {
     icon: Lightbulb,
-    title: 'Créativité',
-    description: 'Je cherche constamment à repousser les limites et à trouver des solutions innovantes.',
+    title: 'Analyse',
+    description: 'Je cherche constamment à trouver des solutions innovantes et pertinentes.',
   },
   {
     icon: Users,
-    title: 'Communauté',
-    description: 'Les communautés sont au cœur de tout. Je crée des liens authentiques et engageants.',
+    title: 'Organisation',
+    description: 'Structurée et méthodique, j\'assure un travail de qualité avec une attention aux détails.',
   },
   {
     icon: Sparkle,
@@ -27,12 +28,25 @@ const values = [
   },
 ];
 
+const skills = [
+  { name: 'Rédaction', level: 95 },
+  { name: 'Bureautique', level: 90 },
+  { name: 'Analyse', level: 85 },
+  { name: 'Organisation', level: 92 },
+];
+
+const languages = [
+  { name: 'Français', level: 'Courant' },
+  { name: 'Malgasy', level: 'Langue maternelle' },
+  { name: 'Anglais (écrit)', level: 'Intermédiaire' },
+];
+
 const timeline = [
-  { year: '2019', event: 'Début de ma carrière en Community Management' },
-  { year: '2020', event: 'Premiers projets de design pour des marques locales' },
-  { year: '2021', event: 'Spécialisation en stratégie social media intégrée' },
-  { year: '2022', event: 'Lancement en tant que freelance' },
-  { year: '2024', event: '+50 marques accompagnées, campanies primées' },
+  { year: '2024-2025', event: 'Agent PIGE - DCDM Maurice (Freelance)' },
+  { year: '2024', event: 'Téléopératrice Tchat - Groupe-externalisation, Toamasina' },
+  { year: '2024', event: 'Obtention du BACC au Lycée Jacques Rabemananjara, Toamasina' },
+  { year: '2020', event: 'Obtention du BEPC à EPSPM, Toamasina' },
+  { year: '2015', event: 'Obtention du CEPE à Espérance, Toamasina' },
 ];
 
 export default function AboutContent() {
@@ -41,11 +55,19 @@ export default function AboutContent() {
       <section className={styles.hero}>
         <div className={styles.heroContent}>
           <span className={styles.label}>À propos</span>
-          <h1 className={styles.title}>Mon histoire</h1>
+          <h1 className={styles.title}>Rakotonirina Hary Malála</h1>
           <p className={styles.subtitle}>
-            Creative strategist, designer, etcommunity builder.
-            Je navigue à l&apos;intersection du design et de l&apos;engagement communautaire.
+            Community Manager passionnée, Analyste et Rédactrice.
+            Basée à Toamasina, Madagascar, je combine compétences en gestion de communauté
+            et en analyse de données pour des résultats optimaux.
           </p>
+          <div className={styles.contactInfo}>
+            <a href={`mailto:${PERSONAL_INFO.email}`} className={styles.contactItem}>
+              {PERSONAL_INFO.email}
+            </a>
+            <span className={styles.contactItem}>{PERSONAL_INFO.phone}</span>
+            <span className={styles.contactItem}>{PERSONAL_INFO.location}</span>
+          </div>
         </div>
         <div className={styles.heroImage}>
           <div className={styles.imageWrapper}>
@@ -63,23 +85,41 @@ export default function AboutContent() {
       <section className={styles.philosophy}>
         <div className={styles.philosophyContent}>
           <blockquote className={styles.quote}>
-            &ldquo;Je crois fermement que le meilleur contenu naît quand la créativité
-            rencontre l&apos;authenticité. Mon rôle ? Créer l&apos;espace où les deux peuvent s&apos;épanouir.&rdquo;
+            &ldquo;Je crois fermement que l&apos;organisation et l&apos;analyse sont les clés
+            d&apos;un travail bien fait. Mon rôle ? Transformer des données brutes en informations
+            exploitables et créer du contenu qui engage.&rdquo;
           </blockquote>
         </div>
       </section>
 
-      <section className={styles.values}>
+      <section className={styles.skills}>
         <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>Mes valeurs</h2>
-          <div className={styles.valuesGrid}>
-            {values.map((value, index) => (
-              <div key={value.title} className={styles.valueCard} style={{ animationDelay: `${index * 100}ms` }}>
-                <div className={styles.valueIcon}>
-                  <value.icon size={32} weight="duotone" />
+          <h2 className={styles.sectionTitle}>Compétences</h2>
+          <div className={styles.skillsGrid}>
+            {skills.map((skill, index) => (
+              <div key={skill.name} className={styles.skillCard} style={{ animationDelay: `${index * 100}ms` }}>
+                <div className={styles.skillHeader}>
+                  <span className={styles.skillName}>{skill.name}</span>
+                  <span className={styles.skillLevel}>{skill.level}%</span>
                 </div>
-                <h3 className={styles.valueTitle}>{value.title}</h3>
-                <p className={styles.valueDescription}>{value.description}</p>
+                <div className={styles.skillBar}>
+                  <div className={styles.skillProgress} style={{ width: `${skill.level}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.languages}>
+        <div className={styles.container}>
+          <h2 className={styles.sectionTitle}>Langues</h2>
+          <div className={styles.languagesGrid}>
+            {languages.map((lang, index) => (
+              <div key={lang.name} className={styles.languageCard} style={{ animationDelay: `${index * 100}ms` }}>
+                <Globe size={24} weight="duotone" />
+                <span className={styles.languageName}>{lang.name}</span>
+                <span className={styles.languageLevel}>{lang.level}</span>
               </div>
             ))}
           </div>
@@ -99,6 +139,38 @@ export default function AboutContent() {
                 <p className={styles.timelineEvent}>{item.event}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.education}>
+        <div className={styles.container}>
+          <h2 className={styles.sectionTitle}>Éducation</h2>
+          <div className={styles.educationList}>
+            <div className={styles.educationItem}>
+              <BookOpen size={24} weight="duotone" />
+              <div>
+                <h3 className={styles.educationTitle}>BACC</h3>
+                <p className={styles.educationSchool}>Lycée Jacques Rabemananjara, Toamasina</p>
+                <p className={styles.educationYear}>2023-2024</p>
+              </div>
+            </div>
+            <div className={styles.educationItem}>
+              <BookOpen size={24} weight="duotone" />
+              <div>
+                <h3 className={styles.educationTitle}>BEPC</h3>
+                <p className={styles.educationSchool}>EPSPM, Toamasina</p>
+                <p className={styles.educationYear}>2019-2020</p>
+              </div>
+            </div>
+            <div className={styles.educationItem}>
+              <BookOpen size={24} weight="duotone" />
+              <div>
+                <h3 className={styles.educationTitle}>CEPE</h3>
+                <p className={styles.educationSchool}>Espérance, Toamasina</p>
+                <p className={styles.educationYear}>2014-2015</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

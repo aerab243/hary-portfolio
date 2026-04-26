@@ -1,3 +1,10 @@
+export const PERSONAL_INFO = {
+  name: 'Rakotonirina Hary Malála',
+  email: 'rakotonirinaharymalala@gmail.com',
+  phone: '+261 38 06 251 53',
+  location: '501, Toamasina, Madagascar',
+};
+
 export const NAV_LINKS = [
   { href: '/', label: 'Accueil' },
   { href: '/about', label: 'À propos' },
@@ -15,7 +22,7 @@ export const SOCIAL_LINKS = [
   },
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com',
+    href: 'https://linkedin.com/in/rakotonirinahary',
     icon: 'LinkedinLogo',
   },
   {
@@ -34,5 +41,5 @@ export const TAGLINES = [
   'Community Manager',
   'Designer',
   'Stratège Digital',
-  'Créateur de contenu',
+  'Téléopératrice',
 ];

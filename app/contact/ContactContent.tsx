@@ -197,7 +197,7 @@ export default function ContactContent() {
               <div className={styles.infoCard}>
                 <h3 className={styles.infoTitle}>Disponibilité</h3>
                 <p className={styles.infoText}>
-                  Je suis généralement disponible pour de nouveaux projets sous 2 semaines.
+                  Je suis actuellement disponible pour de nouvelles missions.
                   N&apos;hésitez pas à me contacter pour discuter de vos besoins.
                 </p>
               </div>
