@@ -1,0 +1,262 @@
+.about {
+  padding-top: 80px;
+}
+
+/* Hero Section */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  min-height: calc(100vh - 80px);
+  padding: var(--space-2xl) var(--space-lg);
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.heroContent {
+  max-width: 600px;
+}
+
+.label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-lg);
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: var(--color-warm-gray);
+  line-height: 1.7;
+}
+
+.heroImage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.imageDecor {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: -20px;
+  bottom: -20px;
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  z-index: -1;
+}
+
+/* Philosophy Section */
+.philosophy {
+  background-color: var(--color-secondary);
+  padding: var(--space-3xl) var(--space-lg);
+}
+
+.philosophyContent {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-style: italic;
+  color: white;
+  line-height: 1.5;
+  quotes: none;
+}
+
+/* Values Section */
+.values {
+  padding: var(--space-3xl) var(--space-lg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--color-charcoal);
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+.valueCard {
+  background-color: var(--surface-elevated);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.valueCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.valueIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+}
+
+.valueTitle {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-sm);
+}
+
+.valueDescription {
+  font-size: 0.9375rem;
+  color: var(--color-warm-gray);
+  line-height: 1.6;
+}
+
+/* Timeline Section */
+.timeline {
+  padding: var(--space-3xl) var(--space-lg);
+  background-color: var(--color-cream);
+}
+
+.timelineList {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 80px 40px 1fr;
+  gap: var(--space-md);
+  align-items: start;
+  margin-bottom: var(--space-lg);
+}
+
+.timelineYear {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-align: right;
+  padding-top: 4px;
+}
+
+.timelineLine {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.timelineDot {
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  margin-top: 4px;
+}
+
+.timelineDot::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: calc(100% + var(--space-lg));
+  background-color: rgba(232, 80, 91, 0.3);
+}
+
+.timelineItem:last-child .timelineDot::before {
+  display: none;
+}
+
+.timelineEvent {
+  font-size: 1rem;
+  color: var(--color-charcoal);
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    padding: var(--space-xl) var(--space-md);
+    min-height: auto;
+  }
+
+  .heroImage {
+    order: -1;
+  }
+
+  .imageWrapper {
+    max-width: 300px;
+  }
+
+  .imageDecor {
+    top: 10px;
+    left: 10px;
+    right: -10px;
+    bottom: -10px;
+  }
+
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .timelineItem {
+    grid-template-columns: 60px 30px 1fr;
+  }
+
+  .philosophy {
+    padding: var(--space-2xl) var(--space-md);
+  }
+}
